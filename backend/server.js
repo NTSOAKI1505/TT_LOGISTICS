@@ -5,6 +5,9 @@ require('dotenv').config();
 
 const db = require('./config/db'); // Make sure your DB connection works
 const authRoutes = require('./routes/authRoutes'); 
+const vehicleRoutes = require('./routes/vehicleRoutes');
+const driverRoutes = require('./routes/driverRoutes');
+const deliveryRoutes = require("./routes/deliveryRoutes");
 
 const app = express();
 
@@ -24,6 +27,9 @@ app.get('/', (req, res) => {
 
 // ✅ Auth routes
 app.use('/api/auth', authRoutes);
+app.use('/api/vehicles', vehicleRoutes);
+app.use('/api/drivers', driverRoutes);
+app.use("/api/deliveries", deliveryRoutes);
 
 // Global error handler (optional but recommended)
 app.use((err, req, res, next) => {
